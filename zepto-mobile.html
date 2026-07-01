@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Clone with Popup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #fff;
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #5f1a93;
+    }
+
+    .location {
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #5f1a93;
+      color: white;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* Categories */
+    .categories {
+      background: white;
+      padding: 10px 60px;
+      display: flex;
+      gap: 40px;
+      overflow-x: auto;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #666;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-bottom: 8px;
+    }
+
+    .cat.active {
+      color: #8b5cf6;
+      font-weight: 600;
+      border-bottom: 2px solid #8b5cf6;
+    }
+
+    /* Banner */
+    .banner {
+      margin: 20px 60px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      height: 200px;
+      position: relative;
+    }
+
+    .banner-content {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      height: 100%;
+      align-items: center;
+    }
+
+    .banner-box {
+      background: #1a1a1a;
+      border-radius: 12px;
+      width: 120px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: white;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .banner-box img {
+      width: 60px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    /* Section */
+    .section {
+      padding: 0 60px 40px;
+    }
+
+    .subheading {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .main-heading {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    /* Horizontal scroll */
+    .scroll-wrap {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+
+    .scroll-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .grid-row {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+    }
+
+    /* Card */
+    .card {
+      flex: 0 0 170px;
+      /* Laptop 8 cards */
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    /* Tab: 6 cards */
+    @media (max-width: 1024px) {
+      .card {
+        flex: 0 0 160px;
+      }
+
+      .header,
+      .categories,
+      .section {
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      .banner {
+        margin: 20px 30px;
+      }
+    }
+
+    /* Phone: 4 cards */
+    @media (max-width: 640px) {
+      .card {
+        flex: 0 0 150px;
+      }
+
+      .header,
+      .categories,
+      .section {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .banner {
+        margin: 16px;
+        height: 140px;
+      }
+
+      .banner-box {
+        width: 90px;
+        height: 120px;
+        font-size: 10px;
+      }
+
+      .search-wrap {
+        display: none;
+      }
+
+      .main-heading {
+        font-size: 20px;
+      }
+    }
+
+    .card-img-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #f8f8f8;
+    }
+
+    /* - + Button */
+    .qty-wrap {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #ff3b6c;
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 80px;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .qty-btn {
+      background: white;
+      border: none;
+      color: #ff3b6c;
+      width: 24px;
+      height: 28px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qty-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff3b6c;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .qty-wrap.added {
+      border-color: #ff3b6c;
+    }
+
+    /* Card content */
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .mrp {
+      font-size: 11px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .discount {
+      font-size: 10px;
+      color: #0c831f;
+      font-weight: 600;
+    }
+
+    .card-name {
+      font-size: 12px;
+      color: #333;
+      line-height: 16px;
+      height: 32px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .card-specs {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .star {
+      background: #0c831f;
+      color: white;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 9px;
+      color: #0c831f;
+      background: #e8f5e9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* See All Button */
+    .see-all-btn {
+      background: #f8f8f8;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .see-all-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .see-all-left img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .see-all-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .arrow {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Popup Overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    /* Description Popup - Bottom Sheet */
+    .desc-popup {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 20px 20px 0 0;
+      padding: 24px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .desc-popup.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #999;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+    }
+
+    .popup-img {
+      width: 120px;
+      height: 160px;
+      border-radius: 12px;
+      object-fit: cover;
+      float: left;
+      margin-right: 16px;
+    }
+
+    .popup-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .popup-specs {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .popup-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .popup-star {
+      background: #0c831f;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .popup-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .popup-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .popup-mrp {
+      font-size: 16px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .popup-discount {
+      font-size: 14px;
+      color: #0c831f;
+      font-weight: 600;
+    }
+
+    .popup-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      clear: both;
+      padding-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">zepto</div>
+    <div class="location">Select Location ▼</div>
+    <div class="search-wrap">
+      <div class="search-box">
+        🔍 <input type="text" placeholder='Search for "chocolate box"'>
+      </div>
+    </div>
+    <div class="header-right">
+      <div>Login</div>
+      <div class="cart-icon">
+        Cart
+        <span class="cart-badge" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+
+ 
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-content">
+      <div class="banner-box">
+        <img
+          src="https://th.bing.com/th/id/OIP.4t7wNejFwsnnC0HvOPBxaAHaHa?w=193&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+        <div>Feature Phones</div>
+      </div>
+      <div class="banner-box">
+        <img
+          src="https://th.bing.com/th/id/OIP.np4xFpwsIM7wBYQjtz-t2AHaEK?w=278&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+        <div>Smart Phones</div>
+      </div>
+      <div class="banner-box">
+        <img
+          src="https://th.bing.com/th/id/OIP.qjjFo73pXZyPOURKl8zl5QHaEH?w=318&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+        <div>Mobile Accessories</div>
+      </div>
+      <div class="banner-box">
+        <img
+          src="https://th.bing.com/th/id/OIP.Rtfapy3adD8P_Q8jS36zrwHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+        <div>Tablets</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 1: Smartphones -->
+  <div class="section">
+    <div class="subheading">JUST DROPPED</div>
+    <div class="main-heading">Smartphones & feature phones</div>
+
+    <div class="scroll-wrap">
+      <div class="grid-row" id="phones"></div>
+    </div>
+
+    <div class="see-all-btn">
+      <div class="see-all-left">
+        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=200" alt="Tablet">
+        <div class="see-all-text">See All</div>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+  </div>
+
+  <!-- Row 2: Tablets -->
+  <div class="section">
+    <div class="subheading">MOST LOVED</div>
+    <div class="main-heading">Tablets</div>
+
+    <div class="scroll-wrap">
+      <div class="grid-row" id="tablets"></div>
+    </div>
+  </div>
+
+  <!-- Popup Overlay -->
+  <div class="overlay" id="overlay" onclick="closeDesc()"></div>
+
+  <!-- Description Popup -->
+  <div class="desc-popup" id="descPopup">
+    <button class="close-btn" onclick="closeDesc()">×</button>
+    <img class="popup-img" id="popup-img" src="">
+    <div class="popup-name" id="popup-name"></div>
+    <div class="popup-specs" id="popup-specs"></div>
+    <div class="popup-rating-row">
+      <span class="popup-star" id="popup-star"></span>
+      <span id="popup-reviews"></span>
+    </div>
+    <div class="popup-price-row">
+      <div class="popup-price" id="popup-price"></div>
+      <div class="popup-mrp" id="popup-mrp"></div>
+      <div class="popup-discount" id="popup-discount"></div>
+    </div>
+    <div class="popup-desc" id="popup-desc"></div>
+  </div>
+
+  <script>
+    const phones = [
+      { name: "Motorola G37 Power", specs: "8 GB | 128 GB Storage", price: 17999, mrp: 21999, discount: "18% OFF", rating: "4.5", reviews: "170", tag: "8 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.bC3UU5-lC5hEZZrU-10lHwHaE7?w=262&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Motorola G37 Power with 5000mAh battery, 50MP camera, and Snapdragon processor. Fast charging and clean Android experience. Perfect for gaming and daily use." },
+      { name: "Oppo K14x 5G", specs: "4 GB RAM | 128 GB Storage", price: 15499, mrp: 18999, discount: "18% OFF", rating: "4.3", reviews: "342", tag: "4 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.-UCzaS5v0yjyPEOdhBgPNgHaHa?w=181&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Oppo K14x 5G with Dimensity 5G chipset, 48MP AI camera, and 5000mAh battery. Sleek design with fast charging support. Great for photography lovers." },
+      { name: "Nothing Phone 2a 5G", specs: "8 GB | 256 GB | White", price: 38299, mrp: 40999, discount: "6% OFF", rating: "4.7", reviews: "25", tag: "8 GB | 256 GB", img: "https://th.bing.com/th/id/OIP.3x1rxE2HaxhZa-_1BHicVwHaHa?w=174&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Nothing Phone 2a with unique glyph interface, 50MP dual camera, and 5000mAh battery. Clean Nothing OS with 3 years of updates. Premium design at affordable price." },
+      { name: "Oppo K14x 5G Violet", specs: "4 GB RAM | Prism Violet", price: 15499, mrp: 18999, discount: "18% OFF", rating: "4.9", reviews: "156", tag: "4 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.4t7wNejFwsnnC0HvOPBxaAHaHa?w=193&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Oppo K14x 5G Prism Violet edition with stunning gradient finish. Same powerful specs with premium look. 48MP camera and 33W fast charging." },
+      { name: "Nothing Phone 3a Lite", specs: "8 GB | 128 GB | Black", price: 22999, mrp: 24999, discount: "8% OFF", rating: "4.9", reviews: "111", tag: "8 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.FHcwketa1uphWsdAmoh0mQHaFj?w=227&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Nothing Phone 3a Lite with essential features and Nothing's signature design. 50MP camera, 5000mAh battery, and clean software experience." },
+      { name: "Oneplus 13R", specs: "12/256 GB Green Silk", price: 50499, mrp: 52999, discount: "5% OFF", rating: "4.8", reviews: "89", tag: "12 GB | 256 GB", img: "https://th.bing.com/th/id/OIP.np4xFpwsIM7wBYQjtz-t2AHaEK?w=278&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "OnePlus 13R with Snapdragon 8 Gen 3, 5500mAh battery, and 50MP Sony camera. Flagship performance with 100W fast charging. Premium Green Silk finish." },
+      { name: "Redmi A7 Pro 5G", specs: "4 GB RAM | 128 GB Storage", price: 14399, mrp: 16999, discount: "15% OFF", rating: "4.2", reviews: "234", tag: "4 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.dsrUevZQCRtNEjqN-oKY9AHaHa?w=195&h=194&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Redmi A7 Pro 5G with budget 5G connectivity, 50MP camera, and 5000mAh battery. Great value for money with clean MIUI experience." },
+      { name: "Redmi A7 Pro 5G 64GB", specs: "4 GB RAM | 64 GB Storage", price: 13399, mrp: 15999, discount: "16% OFF", rating: "4.3", reviews: "198", tag: "4 GB | 64 GB", img: "https://th.bing.com/th/id/OIP.yh4OonyjYB_yCGpnqgFKGAHaE8?w=275&h=183&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Redmi A7 Pro 5G 64GB variant with same great features in compact storage. 5G ready, 50MP camera, and long battery life." }
+    ];
+
+    const tablets = [
+      { name: "iPad 10th Gen", specs: "64 GB WiFi | Silver", price: 34999, mrp: 39999, discount: "12% OFF", rating: "4.8", reviews: "456", tag: "64 GB | WiFi", img: "https://th.bing.com/th/id/OIP._ujvkXlV9I2Hn5bUVWncVgHaHa?w=195&h=195&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Apple iPad 10th Generation with A14 Bionic chip, 10.9-inch Liquid Retina display, and USB-C. Perfect for work, creativity, and entertainment. Supports Apple Pencil." },
+      { name: "Samsung Tab A9+", specs: "8 GB | 128 GB", price: 18999, mrp: 22999, discount: "17% OFF", rating: "4.4", reviews: "234", tag: "8 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.dJmAtDGX-Inb96vhbMYTSAHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Samsung Galaxy Tab A9+ with 11-inch display, Snapdragon 695, and quad speakers. Great for media consumption and productivity. Expandable storage up to 1TB." },
+      { name: "Lenovo Tab M10", specs: "4 GB | 64 GB", price: 12999, mrp: 15999, discount: "18% OFF", rating: "4.2", reviews: "189", tag: "4 GB | 64 GB", img: "https://th.bing.com/th/id/OIP.BqovwyUqHzvOW1BwrZxWiQHaHa?w=200&h=200&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Lenovo Tab M10 with 10.1-inch FHD display, MediaTek processor, and dual speakers. Affordable tablet for streaming and light work. Long battery life." },
+      { name: "OnePlus Pad Go", specs: "8 GB | 128 GB", price: 16999, mrp: 19999, discount: "15% OFF", rating: "4.5", reviews: "167", tag: "8 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.L0q9xzhuuoyjU3b5WpXtzQHaEK?w=333&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "OnePlus Pad Go with 11.35-inch 2.4K display, MediaTek Helio G99, and 8000mAh battery. Smooth OxygenOS experience with stylus support." },
+      { name: "Realme Pad 2", specs: "6 GB | 128 GB", price: 14999, mrp: 17999, discount: "16% OFF", rating: "4.3", reviews: "145", tag: "6 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.Q-IqHmIcccxC3oiMAkWs8QHaE7?w=268&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Realme Pad 2 with 11.5-inch 2K display, Helio G99 chip, and quad speakers. Great multimedia tablet with 8360mAh battery and 33W charging." },
+      { name: "Xiaomi Pad 6", specs: "8 GB | 256 GB", price: 24999, mrp: 28999, discount: "13% OFF", rating: "4.6", reviews: "298", tag: "8 GB | 256 GB", img: "https://th.bing.com/th/id/OIP.Rtfapy3adD8P_Q8jS36zrwHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Xiaomi Pad 6 with Snapdragon 870, 11-inch 144Hz display, and quad speakers. Flagship performance tablet with 8840mAh battery and 33W charging." },
+      { name: "Motorola Tab G62", specs: "4 GB | 128 GB", price: 15999, mrp: 18999, discount: "15% OFF", rating: "4.3", reviews: "123", tag: "4 GB | 128 GB", img: "https://th.bing.com/th/id/OIP.GFD_9Ikpb29dnORPBpqVmwHaD1?w=340&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Motorola Tab G62 with 10.6-inch 2K display, Snapdragon 680, and quad JBL speakers. Dolby Atmos support with 7700mAh battery." },
+      { name: "Nokia T21", specs: "4 GB | 64 GB", price: 13999, mrp: 16999, discount: "17% OFF", rating: "4.2", reviews: "98", tag: "4 GB | 64 GB", img: "https://th.bing.com/th/id/OIP.fjlzZTiCrlB4GMjmDO0IbQHaEK?w=301&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Nokia T21 with 10.4-inch 2K display, Unisoc T612, and dual speakers. Clean Android experience with 3 years security updates and 8200mAh battery." }
+    ];
+
+    let cart = {};
+    let cartItems = 0;
+    const cartCountEl = document.getElementById('cartCount');
+
+    function createCard(p, i, rowId) {
+      return `
+    <div class="card" onclick="openDesc('${p.name}','${p.specs}','${p.price}','${p.mrp}','${p.discount}','${p.rating}','${p.reviews}','${p.img}','${p.desc}')">
+      <div class="card-img-wrap">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="qty-wrap" id="qty${rowId}${i}" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="updateQty('${rowId}${i}', -1)">-</button>
+          <span class="qty-count" id="count${rowId}${i}">ADD</span>
+          <button class="qty-btn" onclick="updateQty('${rowId}${i}', 1)">+</button>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price">₹${p.price}</div>
+        <div class="mrp">₹${p.mrp}</div>
+        <div class="discount">${p.discount}</div>
+      </div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-specs">${p.specs}</div>
+      <div class="card-rating">
+        <span class="star">★ ${p.rating}</span>
+        <span>(${p.reviews})</span>
+      </div>
+      <div class="tags">
+        <div class="tag">${p.tag}</div>
+      </div>
+    </div>
+  `;
+    }
+
+    document.getElementById('phones').innerHTML = phones.map((p, i) => createCard(p, i, 'p')).join('');
+    document.getElementById('tablets').innerHTML = tablets.map((p, i) => createCard(p, i, 't')).join('');
+
+    function updateQty(id, change) {
+      if (!cart[id]) cart[id] = 0;
+      cart[id] += change;
+      if (cart[id] < 0) cart[id] = 0;
+
+      cartItems = Object.values(cart).reduce((a, b) => a + b, 0);
+      cartCountEl.textContent = cartItems;
+
+      const countEl = document.getElementById('count' + id);
+      const wrapEl = document.getElementById('qty' + id);
+
+      if (cart[id] === 0) {
+        countEl.textContent = 'ADD';
+        wrapEl.classList.remove('added');
+      } else {
+        countEl.textContent = cart[id];
+        wrapEl.classList.add('added');
+      }
+    }
+
+    function openDesc(name, specs, price, mrp, discount, rating, reviews, img, desc) {
+      document.getElementById('popup-img').src = img;
+      document.getElementById('popup-name').textContent = name;
+      document.getElementById('popup-specs').textContent = specs;
+      document.getElementById('popup-star').textContent = '★ ' + rating;
+      document.getElementById('popup-reviews').textContent = `(${reviews} ratings)`;
+      document.getElementById('popup-price').textContent = '₹' + price;
+      document.getElementById('popup-mrp').textContent = '₹' + mrp;
+      document.getElementById('popup-discount').textContent = discount;
+      document.getElementById('popup-desc').textContent = desc;
+
+      document.getElementById('descPopup').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+    }
+
+    function closeDesc() {
+      document.getElementById('descPopup').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+  </script>
+</body>
+
+</html>

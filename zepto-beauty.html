@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Exact Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      padding-bottom: 100px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header {
+      background: white;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #5f1a93;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 10px 16px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .cart-count {
+      background: #5f1a93;
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+
+    .categories {
+      background: white;
+      padding: 12px 0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat {
+      flex: 0 0 auto;
+      font-size: 13px;
+      color: #555;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat.active {
+      color: #5f1a93;
+      font-weight: 600;
+    }
+
+    .banners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .banner-box {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1240/880;
+    }
+
+    .banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section {
+      background: white;
+      margin-top: 24px;
+      padding: 20px 0;
+    }
+
+    .section:first-of-type {
+      margin-top: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .see-all {
+      font-size: 13px;
+      color: #e53e3e;
+      font-weight: 600;
+      border: 1px solid #ffd0d0;
+      padding: 4px 12px;
+      border-radius: 16px;
+      background: #fff5f5;
+    }
+
+    .scroll-wrap {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scroll-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .grid-row {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+    }
+
+    .card {
+      flex: 0 0 130px;
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .card {
+        flex: 0 0 125px;
+      }
+
+      .container {
+        padding: 0 20px;
+      }
+
+      .banners-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        flex: 0 0 110px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .search-wrap {
+        display: none;
+      }
+
+      .banners-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .card-img-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #f0f0f0;
+    }
+
+    .price-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: #0c831f;
+      color: white;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .qty-wrap {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 5px;
+      overflow: hidden;
+      min-width: 70px;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .qty-btn {
+      background: white;
+      border: none;
+      color: #e53e3e;
+      width: 22px;
+      height: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qty-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: #e53e3e;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .qty-wrap.added {
+      border-color: #e53e3e;
+    }
+
+    .card-name {
+      font-size: 12px;
+      color: #333;
+      margin-bottom: 3px;
+      font-weight: 500;
+      line-height: 16px;
+      height: 32px;
+      overflow: hidden;
+    }
+
+    .card-weight {
+      font-size: 10px;
+      color: #999;
+      margin-bottom: 3px;
+    }
+
+    .card-rating {
+      font-size: 10px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .star {
+      color: #ffa41c;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .mrp {
+      font-size: 11px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .category-icons {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .category-icons::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-icon {
+      flex: 0 0 auto;
+      text-align: center;
+    }
+
+    .cat-icon img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f0f0f0;
+    }
+
+    .cat-icon-name {
+      font-size: 11px;
+      color: #333;
+      margin-top: 4px;
+    }
+
+    .cart-total {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0c831f;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      z-index: 50;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .desc-popup {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 20px 20px 0 0;
+      padding: 24px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .desc-popup.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #999;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+    }
+
+    .popup-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      float: left;
+      margin-right: 16px;
+    }
+
+    .popup-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .popup-specs {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .popup-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .popup-star {
+      background: #0c831f;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .popup-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .popup-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .popup-mrp {
+      font-size: 16px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .popup-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      clear: both;
+      padding-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="container" style="display: flex; align-items: center; gap: 24px; width: 100%;">
+      <div class="logo">zepto</div>
+      <div class="search-wrap">
+        <div class="search-box">
+          🔍 <input type="text" placeholder='Search for "lipstick"'>
+        </div>
+      </div>
+      <div class="header-right">
+        <div>Login</div>
+        <div>Cart <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="container">
+    <div class="banners-grid">
+      <div class="banner-box">
+        <img
+          src="https://cdn.zeptonow.com/production/tr:w-1240,ar-1240-880,pr-true,f-auto,q-40/inventory/banner/8f4ecc35-e6e4-45b3-895e-c7743b4d7432.png">
+      </div>
+      <div class="banner-box">
+        <img
+          src="https://cdn.zeptonow.com/production/tr:w-1240,ar-1240-880,pr-true,f-auto,q-40/inventory/banner/74fdc3d5-efde-4fcb-a634-80647c5232cb.png"
+          alt="Banner 2">
+      </div>
+      <div class="banner-box">
+        <img
+          src="https://cdn.zeptonow.com/production/tr:w-1240,ar-1240-880,pr-true,f-auto,q-40/inventory/banner/5d34871a-0f26-4523-9752-5981173afc6a.png"
+          alt="Banner 3">
+      </div>
+      <div class="banner-box">
+        <img
+          src="https://cdn.zeptonow.com/production/tr:w-1240,ar-1240-880,pr-true,f-auto,q-40/inventory/banner/86d6b174-db59-4df2-9f5c-ba0bb55cffa6.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-total">₹<span id="total">0</span></div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Top deal</div>
+        <span class="see-all">See All ></span>
+      </div>
+      <div class="scroll-wrap">
+        <div class="grid-row" id="row1"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Shop by category</div>
+      </div>
+      <div class="category-icons">
+        <div class="cat-icon">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-156-232,pr-true,f-auto,q-40/inventory/banner/4a2f3cf0-c188-41d6-8869-86146972564b.png">
+          <div class="cat-icon-name">Lips</div>
+        </div>
+        <div class="cat-icon">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-156-232,pr-true,f-auto,q-40/inventory/banner/7c940c88-757e-4b0a-92ea-41ec0793056a.png">
+          <div class="cat-icon-name">Face</div>
+        </div>
+        <div class="cat-icon">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-156-232,pr-true,f-auto,q-40/inventory/banner/b845cc10-b583-400f-9f99-34ae5b5a8ada.png">
+          <div class="cat-icon-name">Eyes</div>
+        </div>
+        <div class="cat-icon">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-156-232,pr-true,f-auto,q-40/inventory/banner/47f7cf8f-a3a2-494d-8c1e-805100aac7a8.png">
+          <div class="cat-icon-name">Nails</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Combo & kits</div>
+        <span class="see-all">See All ></span>
+      </div>
+      <div class="scroll-wrap">
+        <div class="grid-row" id="row3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Hot deals on lips</div>
+        <span class="see-all">See All ></span>
+      </div>
+      <div class="scroll-wrap">
+        <div class="grid-row" id="row4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeDesc()"></div>
+  <div class="desc-popup" id="descPopup">
+    <button class="close-btn" onclick="closeDesc()">×</button>
+    <img class="popup-img" id="popup-img" src="">
+    <div class="popup-name" id="popup-name"></div>
+    <div class="popup-specs" id="popup-specs"></div>
+    <div class="popup-rating-row">
+      <span class="popup-star" id="popup-star"></span>
+      <span id="popup-reviews">ratings</span>
+    </div>
+    <div class="popup-price-row">
+      <div class="popup-price" id="popup-price"></div>
+      <div class="popup-mrp" id="popup-mrp"></div>
+    </div>
+    <div class="popup-desc" id="popup-desc"></div>
+  </div>
+
+  <script>
+    const row1 = [
+      { name: "Maybelline Lipstick", w: "4.2g", p: 599, m: 799, rating: "4.6", img: "https://th.bing.com/th/id/OIP.968HsXpamWNlrKcfvz1aYgHaIq?w=164&h=192&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Maybelline Color Sensational Lipstick with intense color payoff. Long lasting formula, smooth application. Perfect for daily wear." },
+      { name: "Lakme Lipstick", w: "4.3g", p: 449, m: 599, rating: "4.4", img: "https://th.bing.com/th/id/OIP.nF--HTLwbVe03sTLbWmH_AHaJ4?w=140&h=186&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Lakme Lipstick with matte finish and rich pigmentation. Enriched with Vitamin E for soft lips. Available in multiple shades." },
+      { name: "Colorbar Lipstick", w: "3.5g", p: 525, m: 699, rating: "4.5", img: "https://cdn01.pharmeasy.in/dam/products_otc/Z35446/colorbar-matte-touch-lipstick-bare-all-2.1-1671743140.jpg", desc: "Colorbar Matte Touch Lipstick - Bare All shade. Lightweight formula, 8-hour stay. Paraben free and dermatologically tested." },
+      { name: "M.A.C Lipstick", w: "3g", p: 1850, m: 2100, rating: "4.8", img: "https://th.bing.com/th/id/OIP.Zo9y-RIep_4qyqbNyJu67gHaHa?w=192&h=192&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "M.A.C Matte Lipstick - Iconic shade with full coverage. Long wear formula, creamy texture. Professional makeup artist favorite." },
+      { name: "Faces Canada", w: "4g", p: 375, m: 499, rating: "4.3", img: "https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2/static/img/product/373126/faces-canada-hd-intense-matte-lipstick-i-feather-light-comfort-10-hrs-stayl-primer-infused-i-flawless-hd-finish-i-made-in-germany-i-sunset-05-1-4g_1_display_1708095192_6734a8b5.jpg", desc: "Faces Canada HD Intense Matte Lipstick - Sunset shade. 10 hours stay, primer infused. Feather light comfort, made in Germany." },
+      { name: "Huda Beauty", w: "4.2ml", p: 1999, m: 2499, rating: "4.7", img: "https://th.bing.com/th/id/OIP.REfB57LXZ6fxa1Xk09B4mQHaHa?w=179&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Huda Beauty Liquid Matte Lipstick. Bold color, long lasting. Transfer-proof formula. Comfortable wear all day." },
+      { name: "Swiss Beauty", w: "4g", p: 199, m: 299, rating: "4.2", img: "https://th.bing.com/th/id/OIP.uGXGsg9BpAJ0pgzQCFcsOwHaHa?w=191&h=191&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3%22", desc: "Swiss Beauty Lipstick with smooth matte finish. Affordable price, good pigmentation. Perfect for college students." },
+      { name: "Revlon Lipstick", w: "3.5g", p: 650, m: 850, rating: "4.5", img: "https://th.bing.com/th/id/OIP.X0h28Sn2hooSZVG1Yx8iLAHaHa?w=182&h=183&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3%22", desc: "Revlon Super Lustrous Lipstick. Moisturizing formula with Vitamin E. Rich color in one swipe." }
+    ];
+
+    const row3 = [
+      { name: "Makeup Combo Kit", w: "7 pcs", p: 999, m: 1999, rating: "4.5", img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/22052447a.webp", desc: "Complete makeup combo kit with 7 essential products. Foundation, lipstick, kajal, mascara, blush, highlighter and brush. Great value pack." },
+      { name: "BRBBRU Combo", w: "5 pcs", p: 699, m: 1299, rating: "4.3", img: "https://th.bing.com/th/id/OIP.2s-ynF6nGYM8c18iy8pwXwHaGG?w=236&h=194&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "BRBBRU 5-piece makeup set. Includes lipstick, eyeshadow palette, compact powder, kajal and brush. Perfect for beginners." },
+      { name: "Lakme Salon Kit", w: "3 pcs", p: 849, m: 1499, rating: "4.6", img: "https://th.bing.com/th/id/OIP.TYG4PlaRdhkwjzJ94JW4XQHaHa?w=167&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3%22", desc: "Lakme Salon Essentials Kit. Professional quality products for home use. Face wash, scrub and moisturizer combo." },
+      { name: "Mamaearth Kit", w: "4 pcs", p: 799, m: 1399, rating: "4.4", img: "https://cdn01.pharmeasy.in/dam/products_otc/L58020/mamaearth-anti-hair-loss-kit-oil-shampoo-conditioner-tonic-combikit-2-1603883542.jpg", desc: "Mamaearth Anti Hair Fall Kit. Natural ingredients, no harmful chemicals. Oil, shampoo, conditioner and hair mask." },
+      { name: "Biotique Combo", w: "6 pcs", p: 899, m: 1599, rating: "4.5", img: "https://th.bing.com/th/id/OIP.TgIaPZUogeT1VsATVPwKyAHaHa?w=200&h=200&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Biotique Ayurvedic Skincare Combo. 6 products for complete skin care routine. 100% natural ingredients." },
+      { name: "Everyuth Kit", w: "3 pcs", p: 449, m: 799, rating: "4.2", img: "https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2,q-40/static/img/product/145983/everyuth-naturals-chocolate-and-cherry-tan-removal-kit-300-g_1_display_1528095803_c7fe061f.jpg", desc: "Everyuth Tan Removal Kit - Chocolate & Cherry. 3 step process to remove tan and brighten skin. Natural extracts." },
+      { name: "Himalaya Combo", w: "5 pcs", p: 599, m: 1099, rating: "4.3", img: "https://th.bing.com/th/id/OIP.4phSYzy-CD7Luv6CRVKDhgHaHa?w=177&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3%22", desc: "Himalaya Herbals Combo Pack. Face wash, cream, scrub, mask and toner. Ayurvedic formulation for all skin types." },
+      { name: "Lotus Kit", w: "4 pcs", p: 749, m: 1299, rating: "4.4", img: "https://m.media-amazon.com/images/I/71-6L6VXLBL._SL1500_.jpg", desc: "Lotus Herbals Skincare Kit. 4 essential products with SPF protection. Natural herbs and botanicals." }
+    ];
+
+    const row4 = [
+      { name: "Urban Yog", w: "50g", p: 499, m: 699, rating: "4.5", img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/12652513a.webp", desc: "Urban Yog Face Scrub. Natural exfoliating beads, removes dead skin. Suitable for all skin types. 50g pack." },
+      { name: "Nivea", w: "500ml", p: 299, m: 399, rating: "4.6", img: "https://i.pinimg.com/originals/87/35/18/873518a5ffc70362dd606c7b68fa5ea1.jpg", desc: "Nivea Body Lotion 500ml. Deep moisturization for 48 hours. Non-sticky formula, quick absorption." },
+      { name: "L'oreal", w: "3.5g", p: 549, m: 749, rating: "4.4", img: "https://th.bing.com/th/id/OIP.aziHNpR05YDU4D36sTHupAHaHa?w=203&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "L'Oreal Paris Lipstick. Intense color, smooth glide. Enriched with jojoba oil for nourishment." },
+      { name: "Streax", w: "4g", p: 399, m: 599, rating: "4.3", img: "https://th.bing.com/th/id/OIP.IHy0SSLrB9zCylJEF-MGeAHaHa?w=152&h=150&c=6&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Streax Hair Serum. Controls frizz, adds shine. With walnut oil and vitamin E. For all hair types." },
+      { name: "Lakme Foundation", w: "3g", p: 650, m: 850, rating: "4.7", img: "https://th.bing.com/th/id/OIP.pUH9lsRqc98YLFut0i6jPQHaHa?w=179&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3%22", desc: "Lakme 9to5 Foundation. Long wear, matte finish. SPF 20 protection. Matches Indian skin tones perfectly." },
+      { name: "Mascara Lo'real", w: "4.2g", p: 525, m: 725, rating: "4.5", img: "https://th.bing.com/th/id/OIP.-uH4xCwBCsSTVLj5vX3GCgHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "L'Oreal Paris Mascara. Volumizing formula, no clumps. Waterproof and smudge-proof. Bold lashes all day." },
+      { name: "Mac Blush", w: "3.8g", p: 599, m: 799, rating: "4.4", img: "https://th.bing.com/th/id/OIP.nQTfj6WOkUpM3iBvo5deuAHaHa?w=187&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "M.A.C Powder Blush. Natural flush of color, buildable coverage. Silky smooth texture, long lasting." },
+      { name: "Lakme kajal", w: "6ml", p: 449, m: 649, rating: "4.3", img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/11765945a.webp", desc: "Lakme Eyeconic Kajal. Deep black, smudge-proof. Enriched with Vitamin E and olive oil. Safe for waterline." }
+    ];
+
+    let cart = {};
+    let cartTotal = 0;
+    let cartItems = 0;
+    const totalEl = document.getElementById('total');
+    const cartCountEl = document.getElementById('cartCount');
+
+    function createCard(p, i, rowId) {
+      return `
+    <div class="card" onclick="openDesc('${p.name}','${p.w}','${p.p}','${p.m}','${p.rating}','${p.img}','${p.desc}')">
+      <div class="card-img-wrap">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="price-tag">₹${p.p}</div>
+        <div class="qty-wrap" id="qty${rowId}${i}" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="updateQty(${p.p}, '${rowId}${i}', -1)">-</button>
+          <span class="qty-count" id="count${rowId}${i}">ADD</span>
+          <button class="qty-btn" onclick="updateQty(${p.p}, '${rowId}${i}', 1)">+</button>
+        </div>
+      </div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-weight">${p.w}</div>
+      <div class="card-rating"><span class="star">★</span> ${p.rating}</div>
+      <div class="price-row">
+        <div class="price">₹${p.p}</div>
+        <div class="mrp">₹${p.m}</div>
+      </div>
+    </div>
+  `;
+    }
+
+    document.getElementById('row1').innerHTML = row1.map((p, i) => createCard(p, i, 'r1')).join('');
+    document.getElementById('row3').innerHTML = row3.map((p, i) => createCard(p, i, 'r3')).join('');
+    document.getElementById('row4').innerHTML = row4.map((p, i) => createCard(p, i, 'r4')).join('');
+
+    function updateQty(price, id, change) {
+      if (!cart[id]) cart[id] = 0;
+      cart[id] += change;
+      if (cart[id] < 0) cart[id] = 0;
+
+      cartTotal += price * change;
+      if (cartTotal < 0) cartTotal = 0;
+
+      cartItems = Object.values(cart).reduce((a, b) => a + b, 0);
+
+      totalEl.textContent = cartTotal;
+      cartCountEl.textContent = cartItems;
+
+      const countEl = document.getElementById('count' + id);
+      const wrapEl = document.getElementById('qty' + id);
+
+      if (cart[id] === 0) {
+        countEl.textContent = 'ADD';
+        wrapEl.classList.remove('added');
+      } else {
+        countEl.textContent = cart[id];
+        wrapEl.classList.add('added');
+      }
+    }
+
+    function openDesc(name, weight, price, mrp, rating, img, desc) {
+      document.getElementById('popup-img').src = img;
+      document.getElementById('popup-name').textContent = name;
+      document.getElementById('popup-specs').textContent = weight;
+      document.getElementById('popup-star').textContent = '★ ' + rating;
+      document.getElementById('popup-price').textContent = '₹' + price;
+      document.getElementById('popup-mrp').textContent = '₹' + mrp;
+      document.getElementById('popup-desc').textContent = desc;
+
+      document.getElementById('descPopup').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+    }
+
+    function closeDesc() {
+      document.getElementById('descPopup').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Toys - Exact Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+    }
+
+    .header {
+      background: white;
+      padding: 10px 60px;
+      border-bottom: 1px solid #e5e5e5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #7c3aed;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 500px;
+      margin: 0 40px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 36px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #f5f5f5;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 9px;
+      color: #666;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cart-btn {
+      background: #e91e63;
+      color: white;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 28px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .tab {
+      padding: 10px 0;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: #7c3aed;
+      border-bottom: 2px solid #7c3aed;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1350px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    /* 2 CATEGORY CARDS - EXACT SIZE */
+    .top-cats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .cat-card {
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      height: 90px;
+    }
+
+    .cat-card.toys {
+      background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+    }
+
+    .cat-card.sports {
+      background: linear-gradient(135deg, #E1F5FE 0%, #B3E5FC 100%);
+    }
+
+    .cat-card-left p:first-child {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+
+    .cat-card-left p:last-child {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .cat-card img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    /* LOWEST PRICES BANNER BLOCK - EXACT */
+    .banner-block {
+      text-align: center;
+      margin: 30px 0 25px;
+    }
+
+    .banner-title {
+      font-size: 38px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #FFA726 0%, #FF9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+      margin-bottom: 3px;
+    }
+
+    .banner-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #00ACC1;
+      margin-bottom: 18px;
+    }
+
+    .banner-sub.badge {
+      background: #FF5722;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      margin-left: 6px;
+      font-weight: 800;
+    }
+
+    .see-all-deals {
+      background: #00BCD4;
+      color: white;
+      border: none;
+      padding: 13px 45px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
+    }
+
+    /* EXPLORE CATEGORIES - 5 ICONS */
+    .explore {
+      margin: 40px 0 25px;
+    }
+
+    .explore h3 {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .explore-cats {
+      display: flex;
+      gap: 35px;
+      justify-content: flex-start;
+    }
+
+    .explore-cat {
+      text-align: center;
+      cursor: pointer;
+      width: 70px;
+    }
+
+    .explore-cat img {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 5px;
+    }
+
+    .explore-cat p {
+      font-size: 11px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 35px;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 15px;
+    }
+
+    /* 8 PRODUCTS IN 1 ROW - SAME SIZE */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid #e5e5e5;
+      transition: 0.2s;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card img {
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .price-badge {
+      background: #4caf50;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 5px;
+      width: fit-content;
+    }
+
+    .name {
+      font-size: 11px;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+      line-height: 1.3;
+      height: 28px;
+      overflow: hidden;
+      flex-grow: 1;
+    }
+    .qty {
+      font-size: 9px;
+      color: #757575;
+      margin-bottom: 4px;
+    }
+
+    .rating {
+      font-size: 9px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .rating span {
+      color: #ffa726;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: 1.5px solid #e91e63;
+      color: #e91e63;
+      background: white;
+      padding: 5px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    .qty-btn {
+      background: #e91e63;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 11px;
+      margin-top: auto;
+    }
+
+    .qty-btn button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      width: 16px;
+      font-weight: 700;
+    }
+
+    /* PRODUCT POPUP WITH DESCRIPTION */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .popup {
+      background: white;
+      width: 440px;
+      border-radius: 16px;
+      padding: 24px;
+      animation: popup 0.3s;
+    }
+
+    @keyframes popup {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .popup img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+
+    .popup h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1a1a1a;
+    }
+
+    .popup.rating-big {
+      color: #ffa726;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .popup.price-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: #4caf50;
+      margin-bottom: 12px;
+    }
+
+    .popup.desc {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .popup-btn {
+      width: 100%;
+      background: #e91e63;
+      color: white;
+      padding: 13px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* CART SIDEBAR WITH ADD MONEY */
+    .cart-sidebar {
+      position: fixed;
+      right: -380px;
+      top: 0;
+      width: 360px;
+      height: 100vh;
+      background: white;
+      box-shadow: -2px 0 15px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e5e5e5;
+    }
+
+    .cart-header h3 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .close-cart {
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #f5f5f5;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #1a1a1a;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #4caf50;
+    }
+
+    .qty-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .qty-controls button {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #e91e63;
+      background: white;
+      color: #e91e63;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cart-total-box {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      border-top: 2px solid #e5e5e5;
+      background: white;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #1a1a1a;
+    }
+
+    .add-money-btn {
+      width: 100%;
+      background: #f5f5f5;
+      color: #333;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #e91e63;
+      color: white;
+      padding: 13px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 15px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .top-cats {
+        grid-template-columns: 1fr;
+      }
+
+      .explore-cats {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="top-row">
+      <div class="logo">zepto</div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search for 'teddy bear'">
+      </div>
+      <div class="header-right">
+        <span style="font-size: 20px;">👤</span>
+        <div class="cart-btn" onclick="toggleCart()">🛒 Cart
+          (<span id="cartCount">0</span>)</div>
+      </div>
+    </div>
+    
+
+    <!-- 2 CATEGORY CARDS TOP -->
+    <div class="top-cats">
+      <div class="cat-card toys">
+        <div class="cat-card-left">
+          <p>Toys & Games</p>
+          <p>UPTO 70% OFF</p>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/2721/2721990.png">
+      </div>
+      <div class="cat-card sports">
+        <div class="cat-card-left">
+          <p>Sports & Activities</p>
+          <p>UPTO 60% OFF</p>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/2738/2738715.png">
+      </div>
+    </div>
+
+    <!-- LOWEST PRICES BANNER BLOCK -->
+    <div class="banner-block">
+      <div class="banner-title">LOWEST PRICES</div>
+      <div class="banner-sub">ON TOYS <span class="badge">UP TO 70% OFF</span>
+      </div>
+      <button class="see-all-deals">See All Deals ></button>
+    </div>
+
+    <!-- EXPLORE A WORLD OF PLAY -->
+    <div class="explore">
+      <h3>Explore a World of Play</h3>
+      <div class="explore-cats">
+        <div class="explore-cat"><img
+            src="https://www.bing.com/th/id/OIP.dhqtwEmQa4uQVrGD2diRFAHaHa?w=193&h=193&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2">
+          <p>Soft Toys</p>
+        </div>
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/2721/2721990.png">
+          <p>Action Toys</p>
+        </div>
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063827.png">
+          <p>Educational</p>
+        </div>
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/869/869636.png">
+          <p>Board Games</p>
+        </div>
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/2738/2738715.png">
+          <p>Sports</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOP BY TRENDING DEALS - 8 PRODUCTS SAME SIZE -->
+    <div class="section">
+      <h2>Shop By Trending Deals</h2>
+      <div class="grid" id="trendingGrid"></div>
+    </div>
+
+    <!-- SHOP BY AGE -->
+    <div class="section">
+      <h2>Shop By Age</h2>
+      <div class="explore-cats" style="justify-content: flex-start; gap: 20px;">
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/706/706797.png"
+            style="width:60px;height:60px;">
+          <p>0-2 Years</p>
+        </div>
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/2784/2784459.png"
+            style="width:60px;height:60px;">
+          <p>3-5 Years</p>
+        </div>
+        <div class="explore-cat"><img src="https://cdn-icons-png.flaticon.com/512/2203/2203524.png"
+            style="width:60px;height:60px;">
+          <p>6+ Years</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOP FOR GIFTING - 8 PRODUCTS SAME SIZE -->
+    <div class="section">
+      <h2>Shop For Gifting</h2>
+      <div class="grid" id="giftingGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- PRODUCT POPUP WITH DESCRIPTION -->
+  <div class="overlay" id="overlay" onclick="closePopup(event)">
+    <div class="popup" onclick="event.stopPropagation()">
+      <img id="popupImg">
+      <h2 id="popupName"></h2>
+      <div class="rating-big" id="popupRating"></div>
+      <div class="price-big" id="popupPrice"></div>
+      <p class="desc" id="popupDesc"></p>
+      <button class="popup-btn" id="popupAddBtn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR WITH ADD MONEY -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3><span class="close-cart" onclick="toggleCart()">×</span>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total-box">
+      <div class="total-row"><span>Total</span><span>₹<span id="cartTotal">0</span></span>
+      </div>
+      <button class="add-money-btn" onclick="addMoney()">+ Add Money to
+        Wallet</button>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    const products = {
+      trending: [
+        { id: 1, name: "Plush Deer Soft Toy", price: 299, qty: "1 pc", rating: 4.4, reviews: 1247, img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/19208446a.webp", desc: "Adorable plush deer soft toy made with premium velvet material. Perfect for cuddling and gifting. Machine washable." },
+        { id: 2, name: "Teddy Bear Blue", price: 349, qty: "1 pc", rating: 4.5, reviews: 892, img: "https://www.bing.com/th/id/OIP.tej_PFcPE-74TLGEj2WmRgHaHa?w=193&h=193&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2", desc: "Premium blue teddy bear 12 inch. Super soft stuffing and embroidered eyes. Safe for kids." },
+        { id: 3, name: "Musical Dancing Bear", price: 449, qty: "1 pc", rating: 4.6, reviews: 2103, img: "https://th.bing.com/th/id/OIP.HXNlxKMyjroE5fSdwWX0dAAAAA?w=129&h=189&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Interactive musical dancing bear with LED lights. Moves and sings 5 songs. Battery operated." },
+        { id: 4, name: "Owl Plush Toy", price: 279, qty: "1 pc", rating: 4.3, reviews: 756, img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/19208282a.webp", desc: "Cute owl plush toy with big eyes. Soft and huggable. Perfect bedroom companion." },
+        { id: 5, name: "Alphabet Learning Balls", price: 199, qty: "26 pcs", rating: 4.4, reviews: 3421, img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/22334252a.webp", desc: "Educational A-Z alphabet balls for toddlers. Helps in learning letters while playing." },
+        { id: 6, name: "Colorful Beach Ball", price: 149, qty: "1 pc", rating: 4.2, reviews: 1876, img: "https://cdn.fcglcdn.com/brainbees/images/products/219x265/21959926a.webp", desc: "Large inflatable beach ball 50cm diameter. Multi-color design. Perfect for pool and beach." },
+        { id: 7, name: "Pink Teddy Bear", price: 329, qty: "1 pc", rating: 4.5, reviews: 5432, img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/22752908a.webp", desc: "Cute pink teddy bear 10 inch. Soft plush material. Ideal gift for girls." },
+        { id: 8, name: "Dancing Giraffe Toy", price: 399, qty: "1 pc", rating: 4.6, reviews: 2987, img: "https://cdn.fcglcdn.com/brainbees/images/products/583x720/13526079a.webp", desc: "Musical dancing giraffe toy. Dances and moves to music. Kids love it." }
+      ],
+      gifting: [
+        { id: 9, name: "Birthday Gift Combo Set", price: 599, qty: "1 set", rating: 4.7, reviews: 4321, img: "https://www.bing.com/th/id/OIP.1_HERHS4DvfgVKvHDFny2AHaHa?w=132&h=128&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2", desc: "Complete birthday gift combo with toys, wrapper and card. Ready to gift pack." },
+        { id: 10, name: "Magic Trick Cards", price: 249, qty: "54 cards", rating: 4.4, reviews: 2134, img: "https://th.bing.com/th/id/OIP.reJdnL2LUeVWiQY2Q7llggHaHa?w=253&h=190&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Magic trick card set for kids. 54 cards with easy instructions. Amaze your friends." },
+        { id: 11, name: "DIY Art & Craft Kit", price: 349, qty: "1 kit", rating: 4.5, reviews: 1876, img: "https://th.bing.com/th/id/OIP.OzY98RwGx9e-S48CGaWS0QHaHa?w=202&h=202&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Complete DIY art and craft kit with colors, brushes and materials. Unleash creativity." },
+        { id: 12, name: "Mini Drone with Camera", price: 1299, qty: "1 pc", rating: 4.6, reviews: 5432, img: "https://th.bing.com/th/id/OIP.gd6Cb1TTQDXm7FnfRwMeZwHaHH?w=195&h=188&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Mini quadcopter drone with HD camera. 10 min flight time. Easy to control." },
+        { id: 13, name: "Unicorn Plush Set", price: 499, qty: "3 pcs", rating: 4.7, reviews: 7654, img: "https://th.bing.com/th/id/OPAC.U1bztEgpb4o3Qw474C474?w=179&h=220&rs=1&r=0&o=5&dpr=1.3&pid=21.1", desc: "Set of 3 unicorn plush toys in pastel colors. Super soft and cuddly." },
+        { id: 14, name: "3-Story Doll House", price: 1899, qty: "1 set", rating: 4.8, reviews: 9876, img: "https://th.bing.com/th/id/OIP.NgGFRl-CQay5007k4UsC2QHaHa?w=196&h=196&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Large 3-story doll house with furniture. Perfect for imaginative play." },
+        { id: 15, name: "LEGO Building Blocks 200pcs", price: 899, qty: "200 pcs", rating: 4.7, reviews: 6543, img: "https://th.bing.com/th/id/OIP.l9AAfYBXLkH74DbKfotCEgHaHa?w=204&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "200 piece building blocks set. Develops creativity and motor skills." },
+        { id: 16, name: "Princess Crown Set", price: 199, qty: "1 set", rating: 4.3, reviews: 3421, img: "https://th.bing.com/th/id/OIP.u9Z_3KjT4U_M_wPgzzXuvQHaG4?w=204&h=190&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Sparkling princess crown with matching accessories. Make your little princess happy." }
+      ]
+    };
+
+    let cart = {};
+    let selectedProduct = null;
+
+    function renderProducts() {
+      renderGrid('trendingGrid', products.trending);
+      renderGrid('giftingGrid', products.gifting);
+    }
+
+    function renderGrid(gridId, items) {
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = items.map(p => `
+    <div class="card">
+      <img src="${p.img}" onclick="openPopup(${p.id})">
+      <div class="price-badge">₹${p.price}</div>
+      <div class="name">${p.name}</div>
+      <div class="qty">${p.qty}</div>
+      <div class="rating"><span>⭐</span> ${p.rating}</div>
+      ${cart[p.id] ? getQtyBtn(p.id) : `<button class="add-btn" onclick="addToCart(${p.id})">Add</button>`}
+    </div>
+  `).join('');
+    }
+
+    function getQtyBtn(id) {
+      return `<div class="qty-btn">
+    <button onclick="updateQty(${id}, -1)">-</button>
+    <span>${cart[id]}</span>
+    <button onclick="updateQty(${id}, 1)">+</button>
+  </div>`;
+    }
+
+    function openPopup(id) {
+      const allProducts = [...products.trending, ...products.gifting];
+      selectedProduct = allProducts.find(p => p.id === id);
+      document.getElementById('popupImg').src = selectedProduct.img;
+      document.getElementById('popupName').textContent = selectedProduct.name;
+      document.getElementById('popupRating').innerHTML = `⭐ ${selectedProduct.rating} (${selectedProduct.reviews} reviews)`;
+      document.getElementById('popupPrice').textContent = `₹${selectedProduct.price}`;
+      document.getElementById('popupDesc').textContent = selectedProduct.desc;
+      document.getElementById('popupAddBtn').onclick = () => { addToCart(id); closePopup(); };
+      document.getElementById('overlay').classList.add('show');
+    }
+
+    function closePopup(e) {
+      if (!e || e.target.id === 'overlay') {
+        document.getElementById('overlay').classList.remove('show');
+      }
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCart();
+      renderProducts();
+    }
+
+    function updateQty(id, change) {
+      cart[id] += change;
+      if (cart[id] <= 0) delete cart[id];
+      updateCart();
+      renderProducts();
+    }
+
+    function updateCart() {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById('cartCount').textContent = count;
+
+      const cartItems = document.getElementById('cartItems');
+      let total = 0;
+
+      if (count === 0) {
+        cartItems.innerHTML = '<p style="text-align:center; color:#999; padding:40px 0;">Cart is empty</p>';
+      } else {
+        const allProducts = [...products.trending, ...products.gifting];
+        cartItems.innerHTML = Object.keys(cart).map(id => {
+          const p = allProducts.find(x => x.id == id);
+          total += p.price * cart[id];
+          return `
+        <div class="cart-item">
+          <img src="${p.img}">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${p.name}</div>
+            <div class="cart-item-price">₹${p.price} x ${cart[id]}</div>
+            <div class="qty-controls">
+              <button onclick="updateQty(${id}, -1)">-</button>
+              <span>${cart[id]}</span>
+              <button onclick="updateQty(${id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+        }).join('');
+      }
+      document.getElementById('cartTotal').textContent = total;
+    }
+
+    function toggleCart() {
+      document.getElementById('cartSidebar').classList.toggle('open');
+    }
+
+    function addMoney() {
+      const amount = prompt('Enter amount to add to wallet:');
+      if (amount && !isNaN(amount)) {
+        alert(`₹${amount} added to wallet successfully!`);
+      }
+    }
+
+    renderProducts();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Cafe Desktop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f8f8;
+    }
+
+    .header {
+      background: white;
+      padding: 12px 60px;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #8B5CF6;
+    }
+
+    .location {
+      color: #333;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 600px;
+      margin: 0 60px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      color: #666;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 20px;
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #d81b60;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 32px;
+    }
+
+    .tab {
+      padding: 12px 0;
+      font-size: 14px;
+      color: #666;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab.active {
+      color: #8B5CF6;
+      border-bottom: 2px solid #8B5CF6;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 20px auto;
+      padding: 0 60px;
+    }
+
+
+    .banner {
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    .banner-text {
+      font-size: 36px;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    .banner-tag {
+      background: #4F46E5;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .banner-imgs {
+      display: flex;
+      gap: 15px;
+    }
+
+    .banner-imgs img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .stats img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+    }
+
+    .stats-text {
+      font-size: 16px;
+      color: #1a1a1a;
+    }
+
+    .stats-text b {
+      color: #2563eb;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .see-all {
+      color: #8B5CF6;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Desktop Grid - 8 items per row */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid #e0e0e0;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .price {
+      background: #0f9d58;
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .mrp {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 10px;
+    }
+
+    .name {
+      font-size: 12px;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+      line-height: 1.3;
+      height: 32px;
+      overflow: hidden;
+    }
+
+    .qty {
+      font-size: 10px;
+      color: #757575;
+      margin-bottom: 6px;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: 1px solid #d81b60;
+      color: #d81b60;
+      background: white;
+      padding: 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .qty-btn {
+      background: #d81b60;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .qty-btn button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      width: 16px;
+    }
+
+    /* Description Popup */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .popup {
+      background: white;
+      width: 450px;
+      border-radius: 16px;
+      padding: 24px;
+      animation: popup 0.3s;
+    }
+
+    @keyframes popup {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .popup img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .popup h2 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .popup.price-big {
+      font-size: 26px;
+      font-weight: bold;
+      color: #0f9d58;
+      margin: 12px 0;
+    }
+
+    .popup.desc {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .popup-btn {
+      width: 100%;
+      background: #d81b60;
+      color: white;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      width: 380px;
+      height: 100vh;
+      background: white;
+      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .cart-header h3 {
+      font-size: 20px;
+    }
+
+    .close-cart {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f9d58;
+    }
+
+    .cart-total-box {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      border-top: 2px solid #e0e0e0;
+      background: white;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #d81b60;
+      color: white;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="top-row">
+      <div class="logo">zepto</div>
+      <div class="location">📍 Select Location ⌄</div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input placeholder='Search for "banana"'>
+      </div>
+      <div class="header-right">
+        <div>👤</div>
+        <div class="cart-btn" onclick="openCart()">
+          🛒 ₹<span id="cartTotal">0</span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="container">
+    <div class="banner">
+      <img
+        src="https://cdn.zeptonow.com/production/tr:w-1280,ar-1440-460,pr-true,f-auto,q-40,dpr-2/inventory/banner/d6d8ff2f-0630-4fd6-a9ca-618b10be761d.png"
+        alt="Zepto Cafe Banner">
+    </div>
+
+
+
+    <!-- Freshly Launched Grid -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Freshly Launched</h2>
+        <div class="see-all">See All ></div>
+      </div>
+      <div class="grid" id="freshGrid"></div>
+    </div>
+
+    <!-- Spotlight Picks Grid -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Spotlight Picks</h2>
+        <div class="see-all">See All ></div>
+      </div>
+      <div class="grid" id="spotlightGrid"></div>
+    </div>
+  </div>
+
+  <!-- Description Popup -->
+  <div class="overlay" id="overlay" onclick="closePopup()">
+    <div class="popup" onclick="event.stopPropagation()">
+      <img id="popupImg" src="">
+      <h2 id="popupName"></h2>
+      <div class="price-big" id="popupPrice"></div>
+      <div class="desc" id="popupDesc"></div>
+      <button class="popup-btn" id="popupBtn" onclick="addFromPopup()">Add to Cart - ₹<span
+          id="popupPriceBtn">0</span></button>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <span class="close-cart" onclick="closeCart()">✕</span>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total-box">
+      <div class="total-row">
+        <span>Total:</span>
+        <span>₹<span id="cartTotalFinal">0</span></span>
+      </div>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Buttermilk Chilled Spiced", price: 49, mrp: 89, qty: "220 ml", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1254-1254,pr-true,f-auto,q-40,dpr-2/cms/product_variant/faed7824-0ab7-4f6c-a5d7-bf2c0d99c232/Buttermilk-Chilled-Spiced.png", desc: "Refreshing chilled buttermilk with traditional spices. Perfect for summer." },
+      { id: 2, name: "Mango Jar Cake", price: 129, qty: "100 g", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1254-1254,pr-true,f-auto,q-40,dpr-2/cms/product_variant/fd61b984-ebb2-414b-ba54-86e1fb6a86c3/Mango-Jar-Cake-.png", desc: "Layers of sponge cake with mango cream in glass jar. Eggless dessert." },
+      { id: 3, name: "Mango Cheesecake", price: 169, qty: "125 g", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1254-1254,pr-true,f-auto,q-40,dpr-2/cms/product_variant/50ab22f1-91c7-422c-9494-a42666bd6716/Mango-Cheesecake-Eggless-.png", desc: "Creamy baked cheesecake with Alphonso mango topping. Vegetarian." },
+      { id: 4, name: "Alphonso Mango Shake", price: 149, qty: "350 ml", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1283-1226,pr-true,f-auto,q-40,dpr-2/cms/product_variant/fd21ad8b-1aaa-4661-b963-3215db5debc4/Alphonso-Mango-Shake.jpg", desc: "Thick shake made with 100% real Alphonso mangoes. No artificial flavors." },
+      { id: 5, name: "Cold Coffee", price: 99, qty: "300 ml", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1024-1024,pr-true,f-auto,q-40,dpr-2/cms/product_variant/c66c2f2f-9f28-4590-bf5f-a3c7f8893253/Pintola-Peanut-Butter-Shake-.png", desc: "Iced cold coffee blended with milk and cream. Strong coffee flavor." },
+      { id: 6, name: "Bull's-eye Egg ", price: 149, qty: "200 ml", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-4672-4672,pr-true,f-auto,q-40,dpr-2/cms/product_variant/49732b91-49e5-4c53-b28a-7407495982d5/Bull-s-eye-Egg-2Pcs.jpg", desc: "Perfectly fried eggs with a golden, runny yolk, a classic favorite." },
+      { id: 7, name: "Dark Chocolate Muesli - Pintola", price: 89, mrp: 120, qty: "150 g", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1254-1254,pr-true,f-auto,q-40,dpr-2/cms/product_variant/9ceed7f3-c754-4467-b5bc-95d91254a8cc/Dark-Chocolate-Muesli-Pintola-.png", desc: "Crunchy muesli packed with rich dark chocolate chunks, offering a balanced mix of whole grains, nuts, and indulgent cocoa flavour in every bite." },
+      { id: 8, name: "Aam Panna Cooler ", price: 79, qty: "80 g", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-1024-1024,pr-true,f-auto,q-40,dpr-2/cms/product_variant/2915f591-0a25-49c0-8d22-bc9b16c3668f/Aam-Panna-Cooler-250-ml.png", desc: "Tangy, spicy, and irresistibly nostalgic, a refreshing cooler made with raw mangoes and a blend of Indian spices for hot days." },
+      { id: 9, name: "Lemon Iced Tea", price: 69, qty: "120 g", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-4778-4778,pr-true,f-auto,q-40,dpr-2/cms/product_variant/c6065277-48dd-428c-8d23-2c02ee8e6352/-250ml-Lemon-Iced-Tea.jpeg", desc: "A refreshing iced tea with a zesty lemon flavor, perfect for cooling down." },
+      { id: 10, name: "Baked Cheesecake Slice (Eggless)", price: 139, qty: "180 g", img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1024-1024,pr-true,f-auto,q-40,dpr-2/cms/product_variant/37eec0f4-fdbb-4445-ad8f-c3c2e13e193f/Baked-Cheesecake-Slice-Eggless-.png", desc: "A rich and creamy baked cheesecake with a smooth velvety texture and buttery biscuit base." },
+      { id: 11, name: "Brownie", price: 99, qty: "90 g", img: "https://tse2.mm.bing.net/th/id/OIP.RDJyPbboPrPjLHjLsNnfnAHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Fudgy chocolate brownie with walnuts. Rich dark chocolate flavor." },
+      { id: 12, name: "Iced Tea", price: 59, qty: "350 ml", img: "https://i.pinimg.com/originals/45/0d/84/450d84c9a67fd79019d9385e0b9ad95d.jpg", desc: "Refreshing lemon iced tea with real tea leaves. Lightly sweetened." },
+      { id: 13, name: "Veg Pizza ", price: 119, qty: "120 g", img: "https://tse1.mm.bing.net/th/id/OIP.XkBSAy7MSj7u9qVj6VceNwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Thin crust pizza slice with bell peppers, onions and mozzarella cheese." },
+      { id: 14, name: "Donut", price: 49, mrp: 70, qty: "60 g", img: "https://img.freepik.com/premium-photo/chocolate-glazed-donut-with-sprinkles_884296-323167.jpg", desc: "Soft sugar glazed donut. Freshly baked. Sweet and fluffy texture." },
+      { id: 15, name: "Fruit Salad", price: 89, qty: "200 g", img: "https://westernwholesalers.com.au/images/ProductImages/103225.jpg", desc: "Mix of seasonal fresh fruits cut and served chilled. Healthy snack." },
+      { id: 16, name: "Latte", price: 159, qty: "220 ml", img: "https://th.bing.com/th/id/OIP.gbP9OJ6qeWogd7poano4XwHaHa?w=181&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Smooth latte with steamed milk and espresso. Creamy texture." },
+      { id: 17, name: "Veg Burger", price: 129, qty: "200 g", img: "https://th.bing.com/th/id/OIP.uPJNhmsCGP72JL72DmMLfwHaE8?w=294&h=196&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Crispy veg patty burger with lettuce, tomato and special sauce. Sesame bun." },
+      { id: 18, name: "Cupcake", price: 59, qty: "70 g", img: "https://i.pinimg.com/originals/28/7e/1a/287e1a785c34efe1f03c03c1e7a37e36.jpg", desc: "Vanilla cupcake topped with buttercream frosting. Soft sponge." },
+      { id: 19, name: "Hot Chocolate", price: 109, qty: "250 ml", img: "https://th.bing.com/th/id/OIP.rmVtc2PC1n7TwhcxK_XAPwHaHa?w=203&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Rich hot chocolate made with dark chocolate and milk. Whipped cream." },
+      { id: 20, name: "Spring Rolls", price: 99, qty: "150 g", img: "https://tse2.mm.bing.net/th/id/OIP.sa67_oQSOPayXsfEh89NMQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Crispy veg spring rolls with cabbage and carrots. Sweet chili sauce." },
+      { id: 21, name: "Cheese Toast", price: 79, qty: "100 g", img: "https://tse4.mm.bing.net/th/id/OIP.Zk_oBc7HvL2aDV9-1x7eMwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Crispy bread toast topped with melted cheese. Grilled to perfection." },
+      { id: 22, name: "Veg Puff", price: 45, qty: "80 g", img: "https://th.bing.com/th/id/R.3eedbfb3c7a8549db880eac9d7ee42d4?rik=a2M4XUbMjMZFyg&riu=http%3a%2f%2f4.bp.blogspot.com%2f-QPQ_-R6roMg%2fUl7vpcstoTI%2fAAAAAAAAMuk%2f_mCtpsKsEwI%2fs1600%2fIMG_4994.JPG&ehk=eZrFzYfNhJ6kPgNylbtat8xSkZv8si7bC2QP9VmH%2ff0%3d&risl=&pid=ImgRaw&r=0", desc: "Flaky pastry filled with spiced vegetables. Baked fresh daily." },
+      { id: 23, name: "Sandwich", price: 69, qty: "2 eggs", img: "https://recipes.net/wp-content/uploads/2023/05/chicken-avocado-sandwich-recipe_60550caa5b011e159f29a5b0c53bb372-768x768.jpeg", desc: "Crisp vegetables, warm or toasted bread, and freshly prepared fillings.." },
+      { id: 24, name: "Choco Croissant", price: 89, qty: "90 g", img: "https://i.pinimg.com/736x/bf/33/56/bf335661d87d8213f9e43f0e17be99cc--chocolate-pastry-chocolate-croissants.jpg?b=t", desc: "Buttery croissant filled with rich chocolate. Baked fresh." }
+    ];
+
+    let cart = {};
+    let currentItem = null;
+
+    // Render Grid Function
+    function renderGrid(gridId, productList) {
+      document.getElementById(gridId).innerHTML = productList.map(p => {
+        const qty = cart[p.id] || 0;
+        return `
+    <div class="card">
+      <img src="${p.img}" onclick="openPopup(${p.id})">
+      <div class="price-row">
+        <span class="price">₹${p.price}</span>
+        ${p.mrp ? `<span class="mrp">₹${p.mrp}</span>` : ''}
+      </div>
+      <div class="name">${p.name}</div>
+      <div class="qty">${p.qty}</div>
+      ${qty === 0 ?
+            `<button class="add-btn" onclick="addToCart(${p.id}, event)">ADD</button>` :
+            `<div class="qty-btn">
+          <button onclick="removeFromCart(${p.id}, event)">-</button>
+          <span>${qty}</span>
+          <button onclick="addToCart(${p.id}, event)">+</button>
+        </div>`
+          }
+    </div>
+  `}).join('');
+    }
+
+    // Cart Functions
+    function addToCart(id, e) {
+      if (e) e.stopPropagation();
+      cart[id] = (cart[id] || 0) + 1;
+      renderAll();
+    }
+
+    function removeFromCart(id, e) {
+      if (e) e.stopPropagation();
+      if (cart[id] > 1) cart[id]--;
+      else delete cart[id];
+      renderAll();
+    }
+
+    function updateCartTotal() {
+      let total = 0;
+      for (let id in cart) {
+        const product = products.find(p => p.id == id);
+        total += product.price * cart[id];
+      }
+      document.getElementById('cartTotal').innerText = total;
+      document.getElementById('cartTotalFinal').innerText = total;
+    }
+
+    // Description Popup
+    function openPopup(id) {
+      currentItem = products.find(p => p.id === id);
+      document.getElementById('popupImg').src = currentItem.img;
+      document.getElementById('popupName').innerText = currentItem.name;
+      document.getElementById('popupPrice').innerText = '₹' + currentItem.price;
+      document.getElementById('popupDesc').innerText = currentItem.desc;
+      document.getElementById('popupPriceBtn').innerText = currentItem.price;
+      document.getElementById('overlay').classList.add('show');
+    }
+
+    function closePopup() {
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    function addFromPopup() {
+      addToCart(currentItem.id);
+      closePopup();
+    }
+
+    // Cart Sidebar
+    function openCart() {
+      document.getElementById('cartSidebar').classList.add('open');
+      renderCart();
+    }
+
+    function closeCart() {
+      document.getElementById('cartSidebar').classList.remove('open');
+    }
+
+    function renderCart() {
+      const cartItemsDiv = document.getElementById('cartItems');
+      if (Object.keys(cart).length === 0) {
+        cartItemsDiv.innerHTML = '<p style="color: #999; text-align: center; padding: 40px 0;">Cart is empty</p>';
+        return;
+      }
+
+      cartItemsDiv.innerHTML = Object.keys(cart).map(id => {
+        const product = products.find(p => p.id == id);
+        const qty = cart[id];
+        return `
+      <div class="cart-item">
+        <img src="${product.img}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${product.name}</div>
+          <div class="cart-item-price">₹${product.price} x ${qty} = ₹${product.price * qty}</div>
+        </div>
+      </div>
+    `;
+      }).join('');
+    }
+
+    function renderAll() {
+      // First 16 items for Freshly Launched
+      renderGrid('freshGrid', products.slice(0, 16));
+      // Next 8 items for Spotlight Picks
+      renderGrid('spotlightGrid', products.slice(16, 24));
+      updateCartTotal();
+    }
+
+    renderAll();
+  </script>
+</body>
+
+</html>

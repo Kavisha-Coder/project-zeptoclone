@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Project Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      padding-bottom: 100px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #5f1a93;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+      color: #333;
+    }
+
+    .cart-count {
+      background: #5f1a93;
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+
+    /* Categories top nav */
+    .categories {
+      background: white;
+      padding: 10px 0;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 12px;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat {
+      flex: 0 0 auto;
+      color: #666;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Section */
+    .section {
+      padding: 32px 0;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .sub-text {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .see-all-btn {
+      font-size: 13px;
+      color: #333;
+      border: 1px solid #e0e0e0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+    }
+
+    /* New in store - 3 icons */
+    .new-store-grid {
+      display: flex;
+      gap: 12px;
+    }
+
+    .new-store-item {
+      flex: 0 0 auto;
+      text-align: center;
+    }
+
+    .new-store-item img {
+      width: 70px;
+      height: 70px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .new-store-name {
+      font-size: 11px;
+      color: #333;
+      margin-top: 6px;
+    }
+
+    /* Categories - horizontal scroll */
+    .categories-grid {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .categories-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-item {
+      flex: 0 0 auto;
+      text-align: center;
+      width: 70px;
+    }
+
+    .cat-item img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #f0f0f0;
+    }
+
+    .cat-item-name {
+      font-size: 10px;
+      color: #333;
+      margin-top: 6px;
+      line-height: 12px;
+    }
+
+    /* Most Loved Brands */
+    .brands-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 60px;
+      height: 30px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #333;
+      background: white;
+    }
+
+    .brand-more {
+      width: 50px;
+      height: 30px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #666;
+    }
+
+    /* Curated collections */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .collection-card {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Product rows */
+    .scroll-wrap {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scroll-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-row {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+    }
+
+    .product-card {
+      flex: 0 0 140px;
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        flex: 0 0 120px;
+      }
+    }
+
+    .product-img-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #f0f0f0;
+    }
+
+    /* Green price tag */
+    .price-tag-green {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: #0c831f;
+      color: white;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ADD / - + Button */
+    .qty-wrap {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1.5px solid #e53e3e;
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 60px;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .qty-btn {
+      background: white;
+      border: none;
+      color: #e53e3e;
+      width: 20px;
+      height: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-count {
+      font-size: 10px;
+      font-weight: 700;
+      color: #e53e3e;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .product-name {
+      font-size: 11px;
+      color: #333;
+      line-height: 14px;
+      height: 28px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .product-brand {
+      font-size: 10px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+
+    .product-rating {
+      font-size: 9px;
+      color: #666;
+    }
+
+    /* Footer text */
+    .footer-text {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .footer-text h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .footer-text.orange {
+      color: #ff5722;
+    }
+
+    .footer-text p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Cart Total */
+    .cart-total {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0c831f;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      z-index: 50;
+    }
+
+    /* Popup */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .desc-popup {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 20px 20px 0 0;
+      padding: 24px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .desc-popup.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #999;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+    }
+
+    .popup-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      float: left;
+      margin-right: 16px;
+    }
+
+    .popup-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .popup-specs {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .popup-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .popup-star {
+      background: #0c831f;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .popup-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .popup-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .popup-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      clear: both;
+      padding-top: 16px;
+    }
+
+    /* Dotted Separator */
+    .separator {
+      border: none;
+      border-top: 1px dashed #e0e0e0;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .collections-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="container" style="display: flex; align-items: center; gap: 24px; width: 100%;">
+      <div class="logo">zepto</div>
+      <div class="search-wrap">
+        <div class="search-box">
+          🔍 <input type="text" placeholder='Search for "tshirt"'>
+        </div>
+      </div>
+      <div class="header-right">
+        <div>Login</div>
+        <div>Cart <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Total -->
+  <div class="cart-total">₹<span id="total">0</span></div>
+
+  
+  <!-- ROW 1: New in store -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">New in store</div>
+      </div>
+      <div class="new-store-grid">
+        <div class="new-store-item">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Men">
+          <div class="new-store-name">Men</div>
+        </div>
+        <div class="new-store-item">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" alt="Women">
+          <div class="new-store-name">Women</div>
+        </div>
+        <div class="new-store-item">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" alt="Travel">
+          <div class="new-store-name">Travel &
+            Bags</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Deals of the day -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="sub-text">Up to 60% off
+          </div>
+          <div class="section-title">Deals of the
+            day ☀️🌤️</div>
+        </div>
+        <button class="see-all-btn">See All ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Categories - NO SEPARATOR -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Categories</div>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" alt="Topwear">
+          <div class="cat-item-name">Men's Topwear
+          </div>
+        </div>
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=200" alt="Bottomwear">
+          <div class="cat-item-name">Men's
+            Bottomwear</div>
+        </div>
+        <div class="cat-item">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-292-480,pr-true,f-auto,q-40/inventory/banner/d9d51fa3-08f2-4c9e-9669-fc05c7ffe7b6.png">
+          <div class="cat-item-name">Women's
+            Topwear</div>
+        </div>
+        <div class="cat-item">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-292-480,pr-true,f-auto,q-40/inventory/banner/24f4630e-6e91-4661-92ce-ba423f25c306.png">
+          <div class="cat-item-name">Women's
+            Bottomwear</div>
+        </div>
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=200" alt="Footwear">
+          <div class="cat-item-name">Footwear
+          </div>
+        </div>
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200" alt="Jewellery">
+          <div class="cat-item-name">Jewellery
+          </div>
+        </div>
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200" alt="Accessories">
+          <div class="cat-item-name">Accessories
+          </div>
+        </div>
+        <div class="cat-item">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-120,ar-292-480,pr-true,f-auto,q-40/inventory/banner/391b4d04-4223-44b6-a8cf-bff95aa1d785.png">
+          <div class="cat-item-name">Bags &
+            Wallets</div>
+        </div>
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=200" alt="Eyewear">
+          <div class="cat-item-name">Eyewear</div>
+        </div>
+        <div class="cat-item">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200" alt="Travel">
+          <div class="cat-item-name">Travel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="separator">
+
+  <!-- ROW 4: Most Loved Brands -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Most Loved Brands</div>
+        <div class="brands-row">
+          <div class="brand-logo">adidas</div>
+          <div class="brand-logo">PUMA</div>
+          <div class="brand-more">30+ BRANDS >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="separator">
+
+  <!-- ROW 5: Curated collections -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Curated collections</div>
+      </div>
+      <div class="collections-grid">
+        <div class="collection-card">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-300,ar-632-480,pr-true,f-auto,q-40/inventory/banner/db0f1654-301f-4a6f-9d9a-0cab9606456a.png">
+        </div>
+        <div class="collection-card">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-300,ar-632-480,pr-true,f-auto,q-40/inventory/banner/3c03c8f5-064e-4490-bcf9-b1ac66b3625e.png">
+        </div>
+        <div class="collection-card">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-300,ar-632-480,pr-true,f-auto,q-40/inventory/banner/3a7fdc0f-909c-4d32-a2a2-1581dc27007a.png">
+        </div>
+        <div class="collection-card">
+          <img
+            src="https://cdn.zeptonow.com/production/tr:w-300,ar-632-480,pr-true,f-auto,q-40/inventory/banner/7dc1c0c0-0813-4cf2-94cb-4ae4727faddf.png">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="separator">
+
+  <!-- ROW 6: Seasonal Bests -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Seasonal Bests</div>
+        <button class="see-all-btn">See All ></button>
+      </div>
+      <div class="scroll-wrap">
+        <div class="product-row" id="seasonalRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="separator">
+
+  <!-- ROW 7: Most Loved -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">Most Loved</div>
+        <button class="see-all-btn">See All ></button>
+      </div>
+      <div class="scroll-wrap">
+        <div class="product-row" id="mostLovedRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer text -->
+  <div class="footer-text">
+    <h3>Exclusively <span class="orange">Handpicked</span> for you</h3>
+    <p>With love from Zepto</p>
+  </div>
+
+  <!-- Popup -->
+  <div class="overlay" id="overlay" onclick="closeDesc()"></div>
+  <div class="desc-popup" id="descPopup">
+    <button class="close-btn" onclick="closeDesc()">×</button>
+    <img class="popup-img" id="popup-img" src="">
+    <div class="popup-name" id="popup-name"></div>
+    <div class="popup-specs" id="popup-specs"></div>
+    <div class="popup-rating-row">
+      <span class="popup-star" id="popup-star"></span>
+      <span id="popup-reviews">ratings</span>
+    </div>
+    <div class="popup-price-row">
+      <div class="popup-price" id="popup-price"></div>
+    </div>
+    <div class="popup-desc" id="popup-desc"></div>
+  </div>
+
+  <script>
+    const seasonalProducts = [
+      { id: "s1", name: "The Indian Garage Co Men's Slim Fit Joggers", brand: "Indian Garage", p: 850, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-1500-2000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/869c6371-7f75-4d2b-9b08-45bce9334085/The-Indian-Garage-Co-Men-s-Slim-Fit-Solid-Casual-Joggers-Black-34.jpg", rating: "4.3", desc: "The Indian Garage Co Slim Fit Solid Casual Joggers for men. Premium cotton blend, comfortable fit. Perfect for daily wear." },
+      { id: "s2", name: "Hockey P500 Men's Super Combed Cotton Rich", brand: "Hockey", p: 999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-600,ar-1106-1106,pr-true,f-auto,q-40,dpr-2/cms/product_variant/65ba86b3-20c6-4b19-aa06-2d59df87e7c0/Jockey-9500-Men-s-Super-Combed-Cotton-Rich-Trackpants-Regular-Fit-Side-Pockets-Navy-Grey-Mel-L.jpeg", rating: "4.2", desc: "Hockey P500 Super Combed Cotton Rich T-shirt. Soft fabric, breathable material. Ideal for sports and casual wear." },
+      { id: "s3", name: "Dandelion Dempus Men's Cotton Fitness Trackpants", brand: "Dandelion", p: 850, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-3000-4500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/7221b8fd-e152-41cc-a5bf-60868c93d381/Springman-Men-s-Solid-Cotton-Rich-French-Terry-Baggy-Track-Pant-Black-XL.jpg", rating: "4.4", desc: "Dandelion Cotton Fitness Trackpants. Stretchable waistband, multiple pockets. Great for gym and running." },
+      { id: "s4", name: "Springman Men's Solid Cotton Rich French Terry", brand: "Springman", p: 650, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-3000-4500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/504a620e-935a-442c-9f68-0ee4c0cb2a5e/Springman-Men-s-Solid-Cotton-Rich-French-Terry-Baggy-Track-Pant-Blue-2XL.jpg", rating: "4.5", desc: "Springman Solid Cotton Rich French Terry shorts. Soft and durable. Perfect for summer workouts." },
+      { id: "s5", name: "Springman Men's Solid Cotton Rich French Terry", brand: "Springman", p: 650, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-2730-4096,pr-true,f-auto,q-40,dpr-2/cms/product_variant/81429946-d9ee-4475-affc-a9b566b7734d/Springman-Men-s-Solid-Cotton-Rich-French-Terry-Baggy-Track-Pant-Grey-M.jpg", rating: "4.5", desc: "Springman French Terry shorts in blue color. Quick dry fabric, comfortable fit." },
+      { id: "s6", name: "Hockey P500 Men's Super Combed Cotton Rich", brand: "Hockey", p: 999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-5335-5335,pr-true,f-auto,q-40,dpr-2/cms/product_variant/179f0bc4-c9de-4411-8b3c-19ecff6838be/Decathlon-Kalenji-Men-s-Back-Pocket-Running-Trackpant-Dark-Blue-S.jpeg", rating: "4.2", desc: "Hockey cotton rich t-shirt in black. Premium quality, long lasting color." },
+      { id: "s7", name: "Springman Men's Solid Cotton Rich French Terry", brand: "Springman", p: 650, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-1106-1106,pr-true,f-auto,q-40,dpr-2/cms/product_variant/65ba86b3-20c6-4b19-aa06-2d59df87e7c0/Jockey-9500-Men-s-Super-Combed-Cotton-Rich-Trackpants-Regular-Fit-Side-Pockets-Navy-Grey-Mel-L.jpeg", rating: "4.5", desc: "Springman grey shorts for men. Lightweight and comfortable." },
+      { id: "s8", name: "Decathlon Kaledji Men's Back Pocket Trackpant", brand: "Decathlon", p: 1100, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-2000-2000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/04faa307-fa51-4fb0-aced-846b759dba79/Decathlon-Domyos-Men-s-Cotton-Fitness-Trackpants-Black-XL.jpg", rating: "4.6", desc: "Decathlon Kaledji Running Trackpant with back pocket. Reflective strips for night safety." }
+    ];
+
+    const mostLovedProducts = [
+      { id: "m1", name: "Speedo Boys Essential Aquashort Swimming", brand: "Speedo", p: 999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-2200-2200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/62577c95-6234-4f54-a5ae-c814ca32443c/Speedo-Boys-Essential-Houston-Jammer-Endurance10-Fabric-Black-8-Years.jpeg", rating: "4.5", desc: "Speedo Boys Aquashort for swimming. Chlorine resistant fabric. Comfortable fit for long swim sessions." },
+      { id: "m2", name: "Decathlon Nabaiji Girl's Swimming One Piece", brand: "Decathlon", p: 800, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-3000-3000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/f13d458f-1828-4dfe-a935-6c8f910e87ea/Decathlon-Nabaiji-Girl-s-Swimming-One-Piece-Swimsuit-With-Skirt-Pink-10-11-Y.jpeg", rating: "4.4", desc: "Nabaiji One Piece Swimsuit for girls. Quick dry material, UV protection." },
+      { id: "m3", name: "Fabindia Men's Cotton Slim Fit Long Kurta", brand: "Fabindia", p: 999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/bf3cf9df-ce27-4484-b5e8-d0add9746bc3/Fabindia-Men-s-Cotton-Slim-Fit-Long-Kurta-White-M.jpeg", rating: "4.6", desc: "Fabindia Cotton Slim Fit Long Kurta in white. Traditional design with modern fit." },
+      { id: "m4", name: "Decathlon Nabaiji Women's Short Sleeve Swimsuit", brand: "Decathlon", p: 650, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-600,ar-2000-2000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/7bad219c-d635-4b38-9096-6089e30bdf89/Decathlon-Nabaiji-Women-s-Short-Sleeve-Swimsuit-With-Skirt-Dark-Blue-XL.jpeg", rating: "4.3", desc: "Women's Short Sleeve Swimsuit with skirt. Modest design, comfortable fabric." },
+      { id: "m5", name: "YouBella 925 Rose Gold Plated Butterfly Anklet", brand: "YouBella", p: 300, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-1200-1200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/308945fa-0860-4281-92a2-d9c183f6e437/YouBella-18k-Rose-Gold-Plated-Butterfly-Anklet-for-Women-and-Girls-YBANK-60003-.jpeg", rating: "4.7", desc: "925 Sterling Silver Rose Gold Plated Butterfly Anklet for women. Adjustable size." },
+      { id: "m6", name: "Decathlon Kipsta France Football Jersey", brand: "Decathlon", p: 999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-2500-2500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/32e1f1ed-b11e-4c55-a837-894cf2f2a977/Decathlon-Kipsta-France-Football-Jersey-Blue-XL.jpg", rating: "4.5", desc: "Kipsta France Football Jersey Blue. Official team colors, breathable mesh fabric." },
+      { id: "m7", name: "Yellow Chimes Crystal Rings Adjustable Silver", brand: "Yellow Chimes", p: 200, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-1200-1200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/20bab32c-fd18-4a72-a808-496f67e2c745/Yellow-Chimes-Crystal-Rings-Adjustable-Silver-Ring.jpeg", rating: "4.2", desc: "Yellow Chimes Crystal Ring. Adjustable silver ring with crystal stone." },
+      { id: "m8", name: "Hrcs Boys Girls Swim & Skating Trunk", brand: "Hrcs", p: 500, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-403,ar-2400-3600,pr-true,f-auto,q-40,dpr-2/cms/product_variant/569a64d8-ef0a-418d-8de4-8be781dd96dc/ROVARS-Boys-Girls-Unisex-Swim-Skating-Wear-Navy-Blue-28.jpeg", rating: "4.6", desc: "Hrcs Swim & Skating Trunk for boys and girls. Quick dry, stretchable material." }
+    ];
+
+    let cart = {};
+    let cartTotal = 0;
+    let cartItems = 0;
+    const totalEl = document.getElementById('total');
+    const cartCountEl = document.getElementById('cartCount');
+
+    function createProductCard(p, rowId, i) {
+      return `
+    <div class="product-card" onclick="openDesc('${p.name}','${p.brand}','${p.p}','${p.rating}','${p.img}','${p.desc}')">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="price-tag-green">₹${p.p}</div>
+        <div class="qty-wrap" id="qty${rowId}${i}" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="updateQty(${p.p}, '${rowId}${i}', -1)">-</button>
+          <span class="qty-count" id="count${rowId}${i}">ADD</span>
+          <button class="qty-btn" onclick="updateQty(${p.p}, '${rowId}${i}', 1)">+</button>
+        </div>
+      </div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-brand">${p.brand}</div>
+      <div class="product-rating">★ ${p.rating}</div>
+    </div>
+  `;
+    }
+
+    document.getElementById('seasonalRow').innerHTML = seasonalProducts.map((p, i) => createProductCard(p, 's', i)).join('');
+    document.getElementById('mostLovedRow').innerHTML = mostLovedProducts.map((p, i) => createProductCard(p, 'm', i)).join('');
+
+    function updateQty(price, id, change) {
+      if (!cart[id]) cart[id] = 0;
+      cart[id] += change;
+      if (cart[id] < 0) cart[id] = 0;
+
+      cartTotal += price * change;
+      if (cartTotal < 0) cartTotal = 0;
+
+      cartItems = Object.values(cart).reduce((a, b) => a + b, 0);
+
+      totalEl.textContent = cartTotal;
+      cartCountEl.textContent = cartItems;
+
+      const countEl = document.getElementById('count' + id);
+      const wrapEl = document.getElementById('qty' + id);
+
+      if (cart[id] === 0) {
+        countEl.textContent = 'ADD';
+      } else {
+        countEl.textContent = cart[id];
+      }
+    }
+
+    function openDesc(name, brand, price, rating, img, desc) {
+      document.getElementById('popup-img').src = img;
+      document.getElementById('popup-name').textContent = name;
+      document.getElementById('popup-specs').textContent = brand;
+      document.getElementById('popup-star').textContent = '★ ' + rating;
+      document.getElementById('popup-price').textContent = '₹' + price;
+      document.getElementById('popup-desc').textContent = desc;
+
+      document.getElementById('descPopup').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+    }
+
+    function closeDesc() {
+      document.getElementById('descPopup').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+  </script>
+</body>
+
+</html>

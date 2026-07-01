@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Exact Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f8f8f8;
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #5f1a93;
+    }
+
+    .location {
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #5f1a93;
+      color: white;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* Categories */
+    .categories {
+      background: white;
+      padding: 10px 60px;
+      display: flex;
+      gap: 40px;
+      overflow-x: auto;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #666;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-bottom: 8px;
+    }
+
+    .cat.active {
+      color: #8b5cf6;
+      font-weight: 600;
+      border-bottom: 2px solid #8b5cf6;
+    }
+
+    /* Banner - Tera exact image */
+    .banner {
+      margin: 20px 60px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section */
+    .section {
+      padding: 0 60px 40px;
+      background: white;
+      margin-top: 12px;
+    }
+
+    /* Heading with See All - Screenshot exact */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 16px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .subheading {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .main-heading {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .see-all-btn {
+      font-size: 13px;
+      color: #5f1a93;
+      font-weight: 600;
+      border: 1px solid #e0e0e0;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      background: white;
+    }
+
+    /* Horizontal scroll */
+    .scroll-wrap {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+
+    .scroll-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .grid-row {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+    }
+
+    /* Card */
+    .card {
+      flex: 0 0 150px;
+      /* 8 cards laptop */
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    /* Tab: 6 cards */
+    @media (max-width: 1024px) {
+      .card {
+        flex: 0 0 145px;
+      }
+
+      .header,
+      .categories,
+      .section {
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      .banner {
+        margin: 20px 30px;
+      }
+    }
+
+    /* Phone: 4 cards */
+    @media (max-width: 640px) {
+      .card {
+        flex: 0 0 130px;
+      }
+
+      .header,
+      .categories,
+      .section {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .banner {
+        margin: 16px;
+      }
+
+      .search-wrap {
+        display: none;
+      }
+
+      .main-heading {
+        font-size: 18px;
+      }
+    }
+
+    .card-img-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #f8f8f8;
+      border: 1px solid #f0f0f0;
+    }
+
+    /* Green price tag - Zepto exact */
+    .price-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: #0c831f;
+      color: white;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* - + Button */
+    .qty-wrap {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 70px;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .qty-btn {
+      background: white;
+      border: none;
+      color: #ff3b6c;
+      width: 22px;
+      height: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qty-count {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ff3b6c;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .qty-wrap.added {
+      border-color: #ff3b6c;
+    }
+
+    /* Card content */
+    .card-name {
+      font-size: 11px;
+      color: #333;
+      line-height: 14px;
+      height: 28px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+
+    .card-weight {
+      font-size: 10px;
+      color: #999;
+      margin-bottom: 3px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .mrp {
+      font-size: 10px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    /* Popup */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .desc-popup {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 20px 20px 0 0;
+      padding: 24px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .desc-popup.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #999;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+    }
+
+    .popup-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      float: left;
+      margin-right: 16px;
+    }
+
+    .popup-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .popup-specs {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .popup-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .popup-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .popup-mrp {
+      font-size: 16px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .popup-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      clear: both;
+      padding-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">zepto</div>
+    <div class="location">Select Location ▼</div>
+    <div class="search-wrap">
+      <div class="search-box">
+        🔍 <input type="text" placeholder='Search for "atta"'>
+      </div>
+    </div>
+    <div class="header-right">
+      <div>Login</div>
+      <div class="cart-icon">
+        Cart
+        <span class="cart-badge" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Banner - Tera exact image -->
+  <div class="banner">
+    <img
+      src="https://cdn.zeptonow.com/production/tr:w-1080,ar-1080-271,pr-true,f-auto,q-40,dpr-2/inventory/banner/a32f4f66-55e5-4229-be41-f543a499b0e3.png"
+      alt="Super Saver Deals">
+  </div>
+
+  <!-- Row 1: Setup Your Kitchen -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <div class="subheading">SETUP YOUR</div>
+        <div class="main-heading">Kitchen 🍳</div>
+      </div>
+      <div class="see-all-btn">See All ›</div>
+    </div>
+
+    <div class="scroll-wrap">
+      <div class="grid-row" id="kitchen"></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Grooming Needs -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <div class="subheading">FOR YOUR</div>
+        <div class="main-heading">Grooming Needs ✂️</div>
+      </div>
+      <div class="see-all-btn">See All ›</div>
+    </div>
+
+    <div class="scroll-wrap">
+      <div class="grid-row" id="grooming"></div>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="overlay" id="overlay" onclick="closeDesc()"></div>
+  <div class="desc-popup" id="descPopup">
+    <button class="close-btn" onclick="closeDesc()">×</button>
+    <img class="popup-img" id="popup-img" src="">
+    <div class="popup-name" id="popup-name"></div>
+    <div class="popup-specs" id="popup-specs"></div>
+    <div class="popup-price-row">
+      <div class="popup-price" id="popup-price"></div>
+      <div class="popup-mrp" id="popup-mrp"></div>
+    </div>
+    <div class="popup-desc" id="popup-desc"></div>
+  </div>
+
+  <script>
+    const kitchen = [
+      { name: "Prestige Iris Mixer Grinder", weight: "500W", price: 2999, mrp: 3999, img: "https://th.bing.com/th/id/OIP.VJY0Xj1BaVLvjByqL5XDLgHaHa?w=176&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Prestige Iris 500W Mixer Grinder with 3 stainless steel jars. Powerful motor for smooth grinding. Copper motor with overload protection." },
+      { name: "Baj Majesty Mixer Grinder", weight: "500W", price: 2499, mrp: 3299, img: "https://th.bing.com/th/id/OIP.E7jDoZCtAaCFXBMMcMacoQHaHa?w=182&h=182&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Baj Majesty 500W Mixer Grinder with 3 jars. Compact design, high speed motor for efficient grinding." },
+      { name: "Philips Mixer Grinder", weight: "750W", price: 4599, mrp: 5999, img: "https://th.bing.com/th/id/OIP.JN9Pza9W0EAxUMGUCn_NEwHaHa?w=182&h=182&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Philips 750W Mixer Grinder with advanced motor ventilation. 3 stainless steel jars for versatile use." },
+      { name: "Sujata Mixer Grinder", weight: "900W", price: 6999, mrp: 8999, img: "https://th.bing.com/th/id/OIP.VtVTm928X-uwfjabxDmMCwHaF3?w=238&h=188&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Sujata 900W Mixer Grinder - Commercial grade motor. Heavy duty performance for daily use." },
+      { name: "Panasonic Mixer Grinder", weight: "500W", price: 2799, mrp: 3599, img: "https://th.bing.com/th/id/OIP.VyNukfAgV4hzw24YY3Z7ogHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "Panasonic 500W Mixer Grinder with rust proof body. Powerful motor with 3 jars included." },
+      { name: "Airfyer phillps", weight: "750W", price: 3999, mrp: 5299, img: "https://th.bing.com/th/id/OIP.QA3ChemH7CMiTgJOJTzbDAHaHa?w=195&h=195&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", desc: "1500 Watts Air Fryer, 4.5L Capacity, 10 Preset Modes for Indian Cooking, 90% Less Oil, Digital Touch Control, 360Degree Air Circulation, Adjustable Temp - Black." },
+      { name: "Airfyer sujata", weight: "500W", price: 2299, mrp: 2999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1218-1218,pr-true,f-auto,q-40,dpr-2/cms/product_variant/6db51bb0-6ce1-4396-a717-34b3ce4b732a/Pigeon-Healthifry-Digital-Air-Fryer-1200-W-with-Non-Stick-4-2-L-Basket-High-Speed-Air-Circulation-Technology-Green.jpeg", desc: "Pigeon Healthifry Digital Air Fryer, 1200 W with Non-Stick 4.2 L Basket, High Speed Air Circulation Technology - Green." },
+      { name: "Jensons Toasty Induction Compatible", weight: "600W", price: 3299, mrp: 4299, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1200-1200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/d47a8f96-618d-4628-a029-b38ea18517ea/Jensons-Toasty-Induction-Compatible.jpg", desc: "High-quality non-stick aluminium, ergonomic handle for safe use, even heat distribution for perfect toasting, compact and portable design." }
+    ];
+
+    const grooming = [
+      { name: "Philips Trimmer", weight: "BT1209", price: 1299, mrp: 1999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/35ed9268-afd6-4ec2-91d1-a6bfc6005e74/Vega-P3-Battery-Powered-Trimmer-for-Men-USB-C-Type-160-Mins-Runtime-2-Beard-Comb-VHTH-27-.jpeg", desc: "Philips BT1209 Beard Trimmer with 40 length settings. 60 min runtime, 8 hours charging. Skin-friendly blades." },
+      { name: "Nova Trimmer", weight: "NG 1152", price: 699, mrp: 1299, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1100-1100,pr-true,f-auto,q-40,dpr-2/cms/product_variant/923fd35c-4f4a-42f2-aa8a-986d5a8761f0/Nova-Nht-1132-Trimmer-150-Min-Runtime-24-Length-Settings-Black-Red-.jpeg", desc: "Nova NG 1152 Digital Display Trimmer. 45 length settings, 2 hours runtime. Rechargeable battery." },
+      { name: "Philips Straightener", weight: "BT3020", price: 2499, mrp: 3499, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1200-1200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/c221b6d7-acbb-40ae-8246-d730cb2e65da/Philips-India-s-No-1-Hair-Styling-Brand-Selfie-Hair-Straightener-HP8302-06.jpeg", desc: "Silk Protect Technology, Ceramic plates, 210°C professional temperature, Instant heat up in 60 sec, Swivel cord, Universal voltage." },
+      { name: "Havells Brush Hair Straightener ", weight: "1C", price: 999, mrp: 1799, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/8af016f4-37f9-4070-9009-84ee88079bbe/Havells-Brush-Hair-Straightener-50-W-HS4201-.jpeg", desc: "Keratin Infused, Ceramic Coated Bristles, Personalized Temperature Setting, 5 Heat Settings, Thermo Protect Technology, Effortless Styling, Frizz-free, Shiny Hair." },
+      { name: "Agaro Facial Hair Remover", weight: "HT200", price: 849, mrp: 1499, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1024-1024,pr-true,f-auto,q-40,dpr-2/cms/product_variant/36a089c3-798c-4c89-89dd-b3604011b792/Agaro-Facial-Hair-Remover-Cordless-Painless-Hair-Remover-With-Hypoallergenic-Blade-Rechargeable.jpeg", desc: "Double rotating stainless steel blades, 3D Floating head, Rechargeable, Advanced double deck blade, Round Shaver Head, Stainless steel blade for painless shaving, Special anti-allergy high grade stainless steel blade for gentle skin, Easy on/off switch, Magnetic cover." },
+      { name: "Vega Trimmer", weight: "ER-GC71", price: 1999, mrp: 2999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/f9abc7b8-b984-451a-a0f5-37532417ed17/VEGA-4-In-1-Trimmer-For-Women-Suitable-For-Trimming-Eyebrows-Nose-Face-Bikini-Area-Vhbt-03-White.jpeg", desc: "Panasonic ER-GC71 Trimmer with 39 length settings. Washable, 60 min runtime. Precision blade." },
+      { name: "panasonic Trimmer", weight: "VHTH-12", price: 599, mrp: 999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/05b144e6-50f4-4907-b81a-cfe36783f169/Vega-SmartOne-S2-Trimmer-for-Men-with-160-mins-Runtime-USB-Type-C-IPX7-Waterproof-VHTH-31-.jpeg", desc: "Vega VHTH-12 Trimmer with 40 length settings. 60 min runtime, rechargeable. Affordable option." },
+      { name: "Vega Glamcurl Hair Curler", weight: "Color Pro", price: 3499, mrp: 4999, img: "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/f823ff00-60f1-4e51-9566-c55f86394463/Vega-Glamcurl-Hair-Curler-For-Women-With-13mm-25mm-Barrel-Ceramic-Coated.jpeg", desc: "Maximum styling temperature of 200°C, 0.5-1 inch tapered barrel, cool tip, stand, indicator light, on/off button, 360° swivel cord, hanging loop." }
+    ];
+
+    let cart = {};
+    let cartItems = 0;
+    const cartCountEl = document.getElementById('cartCount');
+
+    function createCard(p, i, rowId) {
+      return `
+    <div class="card" onclick="openDesc('${p.name}','${p.weight}','${p.price}','${p.mrp}','${p.img}','${p.desc}')">
+      <div class="card-img-wrap">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="price-tag">₹${p.price}</div>
+        <div class="qty-wrap" id="qty${rowId}${i}" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="updateQty('${rowId}${i}', -1)">-</button>
+          <span class="qty-count" id="count${rowId}${i}">ADD</span>
+          <button class="qty-btn" onclick="updateQty('${rowId}${i}', 1)">+</button>
+        </div>
+      </div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-weight">${p.weight}</div>
+      <div class="price-row">
+        <div class="price">₹${p.price}</div>
+        <div class="mrp">₹${p.mrp}</div>
+      </div>
+    </div>
+  `;
+    }
+
+    document.getElementById('kitchen').innerHTML = kitchen.map((p, i) => createCard(p, i, 'k')).join('');
+    document.getElementById('grooming').innerHTML = grooming.map((p, i) => createCard(p, i, 'g')).join('');
+
+    function updateQty(id, change) {
+      if (!cart[id]) cart[id] = 0;
+      cart[id] += change;
+      if (cart[id] < 0) cart[id] = 0;
+
+      cartItems = Object.values(cart).reduce((a, b) => a + b, 0);
+      cartCountEl.textContent = cartItems;
+
+      const countEl = document.getElementById('count' + id);
+      const wrapEl = document.getElementById('qty' + id);
+
+      if (cart[id] === 0) {
+        countEl.textContent = 'ADD';
+        wrapEl.classList.remove('added');
+      } else {
+        countEl.textContent = cart[id];
+        wrapEl.classList.add('added');
+      }
+    }
+
+    function openDesc(name, weight, price, mrp, img, desc) {
+      document.getElementById('popup-img').src = img;
+      document.getElementById('popup-name').textContent = name;
+      document.getElementById('popup-specs').textContent = weight;
+      document.getElementById('popup-price').textContent = '₹' + price;
+      document.getElementById('popup-mrp').textContent = '₹' + mrp;
+      document.getElementById('popup-desc').textContent = desc;
+
+      document.getElementById('descPopup').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+    }
+
+    function closeDesc() {
+      document.getElementById('descPopup').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+  </script>
+</body>
+
+</html>

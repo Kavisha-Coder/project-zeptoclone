@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="left-section">
+            <a href="index1.html" class="logo">zepto</a>
+            <div class="location">
+                Select Location
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder='Search for "kurkure"'>
+        </div>
+        <div class="right-section">
+            <div class="icon-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Login</span>
+            </div>
+            <div class="icon-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Cart</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="detail-container" id="productDetailRoot">
+        <p style="text-align:center;padding:60px;font-size:18px;color:#999;">Loading product...</p>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginOverlay">
+        <div class="modal">
+            <button class="modal-close" id="loginClose">&times;</button>
+            <h2>Login</h2>
+            <input type="email" placeholder="Email address" id="loginEmail">
+            <input type="password" placeholder="Password" id="loginPassword">
+            <button class="modal-btn" id="loginBtn">Login</button>
+            <p class="modal-toggle">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div class="modal-overlay" id="locationOverlay">
+        <div class="modal">
+            <button class="modal-close" id="locationClose">&times;</button>
+            <h2>Select Location</h2>
+            <div class="location-option" data-location="Mumbai">Mumbai</div>
+            <div class="location-option" data-location="Delhi">Delhi</div>
+            <div class="location-option" data-location="Bangalore">Bangalore</div>
+            <div class="location-option" data-location="Hyderabad">Hyderabad</div>
+            <div class="location-option" data-location="Pune">Pune</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
